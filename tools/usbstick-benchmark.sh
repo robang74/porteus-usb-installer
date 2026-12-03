@@ -2,6 +2,9 @@
 #
 # (C) 2025, Roberto A. Foglietta <roberto.foglietta@gmail.com> - 3-clause BSD
 #
+# An explained `fio` manual:
+# - https://vineetcic.medium.com/disk-benchmarking-using-fio-c71e0ce0d47c
+#
 ################################################################################
 set +o noclobber
 set +u
@@ -13,8 +16,6 @@ size=$(half of free space)
 nthr=$(nproc)
 if [ $nthr -le 1 ]; then nthr=""; 
 elif [ $nthr -le 4 ]; then ncpu=$[ncpu/2];
-
---rw=randwrite means exactly what it looks like it means: we’re going to do random write operations to our test files in the current working directory. Other options include seqread, seqwrite, randread, and randrw, all of which should hopefully be fairly self-explanatory.
 
 ques_list[3]={"$nthr","$ncpu","1"}
 
